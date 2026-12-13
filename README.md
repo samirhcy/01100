@@ -32,6 +32,7 @@ Add `?new` to the URL to start a fresh world instead of loading your save.
 | E | Reboot a dormant node (your first power source) |
 | 1 / 2 / 3 | Build mode: generator / relay / lamp (press again or right-click to cancel) |
 | Left click | Place (build mode) · select a node · click a second node to link or unlink |
+| Space | Purge: an energy pulse that kills nearby malware |
 | X | Decompile your structure under the cursor (50% refund) |
 | Mouse wheel | Zoom |
 | Ctrl+S | Save (it also autosaves every 30 s and after each build) |

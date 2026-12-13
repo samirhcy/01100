@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { NodeKind } from "../sim/network";
+import { LINK_MAX_HP, NodeKind } from "../sim/network";
 import type { World } from "../sim/world";
 import { toSceneY, Z } from "./coords";
 import { sharedUniforms } from "./chunkView";
@@ -81,7 +81,9 @@ export class NetworkView {
       const len = Math.hypot(bx - ax, by - ay) || 1;
       const nx = (-(by - ay) / len) * w;
       const ny = ((bx - ax) / len) * w;
-      const c = net.isPowered(a.id) ? [0, 0.85, 1] : [0.3, 0.3, 0.3];
+      // Powered links are cyan, shading to red as malware chews their health down.
+      const h = l.hp / LINK_MAX_HP;
+      const c = net.isPowered(a.id) ? [1 - h, 0.85 * h + 0.1 * (1 - h), h * 1 + 0.25 * (1 - h)] : [0.3 + 0.5 * (1 - h), 0.3, 0.3];
       const quad = [
         [ax + nx, ay + ny], [bx + nx, by + ny], [bx - nx, by - ny],
         [ax + nx, ay + ny], [bx - nx, by - ny], [ax - nx, ay - ny],

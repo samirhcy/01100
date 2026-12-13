@@ -50,3 +50,7 @@ Each entry: what was decided, why, and how expensive it is to change later.
 - The Protocol core is at the center, the districts ring it, and the Null is the outer edge. Spawn is a Null corner (the farthest point from the core).
 - Early access to the core is blocked by distance, the Firewall ring (needs a crafted breach), heat, and layered sectors. No story locks.
 - The "MVP" label is retired. Everything built from here is the real game, at production quality.
+
+## 013: First enemy: packet-eaters that attack links *(confirmed by Sam)*
+- Spec: `design/05-malware.md`. Light is defense, purge spends energy, and spawns scale with network size.
+- Eaters are transient and not saved. Simulation randomness comes from a seeded `Rng` on the world.

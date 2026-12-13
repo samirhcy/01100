@@ -22,7 +22,11 @@ export interface NetNode {
 export interface NetLink {
   a: number;
   b: number;
+  /** Link integrity. Malware chews it; at 0 the link is cut. */
+  hp: number;
 }
+
+export const LINK_MAX_HP = 100;
 
 export interface NodeState {
   powered: boolean;
@@ -67,9 +71,9 @@ export class Network {
   }
 
   /** Invariant: a link joins exactly two distinct, existing nodes, at most once. */
-  addLink(a: number, b: number): boolean {
+  addLink(a: number, b: number, hp = LINK_MAX_HP): boolean {
     if (a === b || !this.nodes.has(a) || !this.nodes.has(b) || this.hasLink(a, b)) return false;
-    this.links.push({ a, b });
+    this.links.push({ a, b, hp });
     this.adjacency.get(a)!.add(b);
     this.adjacency.get(b)!.add(a);
     this.dirty = true;
@@ -83,6 +87,24 @@ export class Network {
     this.adjacency.get(a)!.delete(b);
     this.adjacency.get(b)!.delete(a);
     this.dirty = true;
+    this.version++;
+  }
+
+  /** Damage a link. Returns true if this cut it (and it was removed). */
+  damageLink(link: NetLink, amount: number): boolean {
+    link.hp = Math.max(0, link.hp - amount);
+    this.version++; // visual only: link color shows its health
+    if (link.hp <= 0) {
+      this.removeLink(link.a, link.b);
+      return true;
+    }
+    return false;
+  }
+
+  /** Repair a link up to max (no version bump unless it actually changed). */
+  repairLink(link: NetLink, amount: number) {
+    if (link.hp >= LINK_MAX_HP) return;
+    link.hp = Math.min(LINK_MAX_HP, link.hp + amount);
     this.version++;
   }
 
@@ -158,13 +180,13 @@ export class Network {
   }
 
   toJSON() {
-    return { nextId: this.nextId, nodes: [...this.nodes.values()], links: this.links };
+    return { nextId: this.nextId, nodes: [...this.nodes.values()], links: this.links.map((l) => ({ ...l })) };
   }
 
   static fromJSON(data: { nextId: number; nodes: NetNode[]; links: NetLink[] }): Network {
     const net = new Network();
     for (const n of data.nodes) net.addNode(n);
-    for (const l of data.links) net.addLink(l.a, l.b);
+    for (const l of data.links) net.addLink(l.a, l.b, l.hp ?? LINK_MAX_HP);
     net.nextId = Math.max(net.nextId, data.nextId);
     return net;
   }

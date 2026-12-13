@@ -6,6 +6,7 @@ import { World } from "../sim/world";
 import { ChunkView, sharedUniforms } from "./chunkView";
 import { toSceneY, Z } from "./coords";
 import { LightOverlay } from "./lightOverlay";
+import { MalwareView } from "./malwareView";
 import { NetworkView } from "./networkView";
 
 export interface RenderUiState {
@@ -26,6 +27,7 @@ export class Renderer {
   private camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
   private chunks = new Map<string, ChunkView>();
   private network = new NetworkView();
+  private malware = new MalwareView();
   private overlay = new LightOverlay();
   private player: THREE.Group;
   private ghost: THREE.Mesh;
@@ -37,7 +39,7 @@ export class Renderer {
     this.gl.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.gl.setClearColor(0x000000);
     this.camera.position.z = 50;
-    this.scene.add(this.network.group);
+    this.scene.add(this.network.group, this.malware.group);
     this.camera.add(this.overlay.mesh, this.overlay.tint);
     this.scene.add(this.camera);
 
@@ -111,6 +113,7 @@ export class Renderer {
 
     this.syncChunks(world, v);
     this.network.update(world, ui.selected);
+    this.malware.update(world);
 
     this.player.position.set(camX, toSceneY(camY), Z.player);
 

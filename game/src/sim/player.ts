@@ -22,7 +22,34 @@ export function circleHitsSolid(world: World, x: number, y: number, r: number): 
   return false;
 }
 
-/** Move the player for one step: acceleration, damping, speed cap, then per-axis collision. */
+export interface Body {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+}
+
+/**
+ * Move any circular body by its velocity for one step, sliding along walls.
+ * Sub-steps so a fast move can never tunnel through a 1-tile wall.
+ * Returns true if it hit something.
+ */
+export function moveBody(world: World, b: Body, r: number, dt: number): boolean {
+  let hit = false;
+  const dist = Math.hypot(b.vx, b.vy) * dt;
+  const steps = Math.max(1, Math.ceil(dist / (r * 0.5)));
+  const sx = (b.vx * dt) / steps;
+  const sy = (b.vy * dt) / steps;
+  for (let i = 0; i < steps; i++) {
+    if (!circleHitsSolid(world, b.x + sx, b.y, r)) b.x += sx;
+    else (b.vx = 0), (hit = true);
+    if (!circleHitsSolid(world, b.x, b.y + sy, r)) b.y += sy;
+    else (b.vy = 0), (hit = true);
+  }
+  return hit;
+}
+
+/** Move the player for one step: acceleration, damping, speed cap, then collision. */
 export function movePlayer(world: World, move: { x: number; y: number }, dt: number) {
   const p = world.player;
   const B = Balance.player;
@@ -36,15 +63,5 @@ export function movePlayer(world: World, move: { x: number; y: number }, dt: num
     p.vx = (p.vx / speed) * B.maxSpeed;
     p.vy = (p.vy / speed) * B.maxSpeed;
   }
-  // Sub-step so a fast move can never tunnel through a 1-tile wall.
-  const dist = Math.hypot(p.vx, p.vy) * dt;
-  const steps = Math.max(1, Math.ceil(dist / (B.radius * 0.5)));
-  const sx = (p.vx * dt) / steps;
-  const sy = (p.vy * dt) / steps;
-  for (let i = 0; i < steps; i++) {
-    if (!circleHitsSolid(world, p.x + sx, p.y, B.radius)) p.x += sx;
-    else p.vx = 0;
-    if (!circleHitsSolid(world, p.x, p.y + sy, B.radius)) p.y += sy;
-    else p.vy = 0;
-  }
+  moveBody(world, p, B.radius, dt);
 }

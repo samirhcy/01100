@@ -1,8 +1,28 @@
 import { Balance } from "../config/balance";
+import { Rng } from "../core/rng";
 import { SPAWN } from "./districts";
 import { Chunk, generateChunk, tileIndex } from "./generate";
 import { Network } from "./network";
 import { CHUNK, District, Item, Solid, WORLD_CHUNKS, WORLD_TILES } from "./tiles";
+
+export interface Eater {
+  id: number;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  hp: number;
+  state: "wander" | "seek" | "chew" | "flee";
+  /** Link being targeted, by endpoint ids. */
+  target?: { a: number; b: number };
+  wanderX: number;
+  wanderY: number;
+  wanderT: number;
+  /** Seconds since last chew sound. */
+  chewSfx: number;
+  /** For rendering: last time it took damage. */
+  hurtAt: number;
+}
 
 export interface Player {
   x: number;
@@ -16,9 +36,10 @@ export interface Player {
 
 /** A short-lived message for the player (feeds the HUD alert strip). */
 export interface WorldEvent {
+  /** Empty text = sound only, no HUD alert. */
   text: string;
   kind: "info" | "good" | "bad";
-  sound?: "connect" | "pickup" | "build" | "error" | "reboot";
+  sound?: "connect" | "pickup" | "build" | "error" | "reboot" | "purge" | "kill" | "sever" | "chew";
 }
 
 /**
@@ -37,8 +58,25 @@ export class World {
   /** Events produced during the last simulation steps; drained by the UI. */
   events: WorldEvent[] = [];
 
+  /** Live malware near the player. Transient: not saved (they respawn from the dark). */
+  eaters: Eater[] = [];
+  /** Purge shockwaves, for rendering only. */
+  pulses: Array<{ x: number; y: number; born: number }> = [];
+  purgeReadyAt = 0;
+  spawnTimer = 0;
+  /** Simulation randomness (spawns, wandering). Seeded so runs are reproducible. */
+  rng: Rng;
+  /** Last time each link raised an "under attack" alert (key "a-b"). */
+  linkAlertAt = new Map<string, number>();
+  private nextEaterId = 1;
+
+  newEaterId() {
+    return this.nextEaterId++;
+  }
+
   constructor(seed: number) {
     this.seed = seed >>> 0;
+    this.rng = new Rng(this.seed ^ 0x5eed);
     this.player = {
       x: SPAWN.x,
       y: SPAWN.y,

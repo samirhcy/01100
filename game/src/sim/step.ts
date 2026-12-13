@@ -1,6 +1,7 @@
 import { Balance } from "../config/balance";
 import { SPAWN } from "./districts";
 import { applyCommand, Command, CommandResult } from "./commands";
+import { updateMalware } from "./malware";
 import { movePlayer } from "./player";
 import { CHUNK, Item } from "./tiles";
 import type { World } from "./world";
@@ -20,6 +21,7 @@ export function step(world: World, dt: number, intent: Intent): StepResult {
 
   movePlayer(world, intent.move, dt);
   collectPickups(world);
+  updateMalware(world, dt);
   updateEnergy(world, dt);
   world.heat = Math.max(0, world.heat - 1.5 * dt);
 

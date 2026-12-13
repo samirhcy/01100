@@ -29,7 +29,7 @@ export class Hud {
         <div id="hud-heat">HEAT <span class="meter"><i id="heat-fill"></i></span></div></div>
       <div id="hud-help" class="panel">
         <b>WASD</b> move · <b>E</b> reboot node · <b>1-3</b> build · <b>Click</b> place / select / link ·
-        <b>X</b> decompile · <b>Wheel</b> zoom · <b>H</b> hide help</div>
+        <b>Space</b> purge · <b>X</b> decompile · <b>Wheel</b> zoom · <b>H</b> hide help</div>
       <div id="hud-alerts"></div>
       <div id="hud-status" class="panel">
         <div class="stat-row"><span>INTEGRITY <span style="opacity:.6">(health)</span></span><b id="int-val"></b></div>
@@ -91,6 +91,7 @@ export class Hud {
   }
 
   alert(e: WorldEvent) {
+    if (!e.text) return; // sound-only event
     const box = this.el["hud-alerts"];
     // Collapse floods of identical messages (e.g. many pickups).
     const last = box.lastElementChild as HTMLElement | null;

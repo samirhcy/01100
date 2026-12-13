@@ -71,6 +71,7 @@ export class Game {
     this.pending = [];
     results.forEach((r, i) => {
       if (!r.ok) {
+        if (cmds[i].type === "purge" && /recharging/.test(r.reason)) return;
         this.flashHint(r.reason);
         Audio.play("error");
       } else if (cmds[i].type === "build" && r.nodeId !== undefined) {
@@ -143,6 +144,10 @@ export class Game {
       return;
     }
     if (code === "KeyH") return this.hud.toggleHelp();
+    if (code === "Space") {
+      this.pending.push({ type: "purge" });
+      return;
+    }
     if (code === "KeyE") {
       const t = this.nearbyDormant();
       if (t) this.pending.push({ type: "interact", x: t.x, y: t.y });
@@ -183,6 +188,13 @@ export class Game {
     this.selected = n.id;
   }
 
+  private nearestEaterDist() {
+    const p = this.world.player;
+    let d = Infinity;
+    for (const e of this.world.eaters) d = Math.min(d, Math.hypot(e.x - p.x, e.y - p.y));
+    return d;
+  }
+
   private nearbyDormant() {
     const p = this.world.player;
     for (let y = Math.floor(p.y) - 2; y <= Math.floor(p.y) + 2; y++)
@@ -204,6 +216,8 @@ export class Game {
       const linkNote = this.selected !== undefined ? " · links to selected node" : " · tip: select a node first to auto-link";
       this.hint = problem ?? `CLICK to compile ${this.buildKind.toUpperCase()}${linkNote} · RMB cancel`;
       this.hintBad = !!problem;
+    } else if (this.nearestEaterDist() < 7) {
+      this.hint = `SPACE · PURGE malware (${Balance.purge.energyCost} energy) · lamps burn them`;
     } else if (this.nearbyDormant()) {
       this.hint = "E · REBOOT DORMANT NODE";
     } else if (this.selected !== undefined && this.hover) {

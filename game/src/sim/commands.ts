@@ -1,4 +1,5 @@
 import { Balance } from "../config/balance";
+import { purge } from "./malware";
 import type { NodeKind } from "./network";
 import { DISTRICTS, Item, Solid } from "./tiles";
 import type { World } from "./world";
@@ -14,7 +15,8 @@ export type Command =
   | { type: "link"; a: number; b: number }
   | { type: "unlink"; a: number; b: number }
   | { type: "demolish"; x: number; y: number }
-  | { type: "interact"; x: number; y: number };
+  | { type: "interact"; x: number; y: number }
+  | { type: "purge" };
 
 export type CommandResult = { ok: true; nodeId?: number } | { ok: false; reason: string };
 
@@ -132,6 +134,10 @@ export function applyCommand(world: World, cmd: Command): CommandResult {
       world.player.data += refund;
       world.emit({ text: `DECOMPILED (+${refund} DATA)`, kind: "info" });
       return { ok: true };
+    }
+    case "purge": {
+      const problem = purge(world);
+      return problem ? fail(problem) : { ok: true };
     }
     case "interact": {
       if (world.item(cmd.x, cmd.y) !== Item.DormantNode) return fail("Nothing to interact with.");

@@ -33,6 +33,35 @@ export const Balance = {
     maxLinkLength: 12, // tiles
     buildRange: 8, // how far from the player you can place things
   },
+  links: {
+    maxHp: 100,
+    regenPerSec: 3, // while the link's network is powered
+  },
+  malware: {
+    eater: {
+      hp: 30,
+      speed: 2.6, // tiles/s
+      radius: 0.35,
+      chewPerSec: 14, // link hp per second while chewing
+      biteDps: 6, // integrity per second while touching the player
+      senseRange: 16, // tiles: how far they notice links
+      reward: 15, // data on kill
+      lightBurnDps: 12, // damage per second inside a powered light's core
+    },
+    spawnIntervalSec: 5,
+    spawnMinDist: 18,
+    spawnMaxDist: 28,
+    despawnDist: 55,
+    baseMax: 2, // eaters allowed around you once you have links
+    perLink: 0.5, // more links, more eaters
+    hardMax: 16,
+  },
+  purge: {
+    energyCost: 8,
+    radius: 3.2,
+    damage: 40,
+    cooldownSec: 0.6,
+  },
   render: {
     pixelsPerTile: 36,
     maxLights: 48,
