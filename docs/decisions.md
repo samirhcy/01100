@@ -26,3 +26,13 @@ Each entry: what was decided, why, and how expensive it is to change later.
 ## 006: Simulation separate from rendering; players act through commands *(proposed)*
 - **Why:** it keeps multiplayer, replays, undo, terminal-driven actions, and multiple views (2D/3D) possible without rewrites.
 - **Cost to change:** very high. Everything is built on it.
+
+## 007: Feel pillars: Clever, Tense, Curious *(carried from GDD v0.1)*
+- **Why:** every feature must make the player feel at least one of these. It's the main filter for scope decisions.
+- **Cost to change:** low in code, high in design direction.
+
+## 008: Hacking is visual-first; the terminal is an optional shortcut *(carried from GDD v0.1 Q6)*
+- **Why:** "not a typing test" keeps it beginner-friendly. Typed commands stay for power users and speed.
+
+## 009: Story is archived as a world bible; the game ships systems-first *(proposed, see design/03-gdd-v0.1-review.md)*
+- **Why:** Sam wants a playable, systems-driven identity. Story surfaces through discovery (Subnautica model), not scripted beats.
