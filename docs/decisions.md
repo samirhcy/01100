@@ -45,3 +45,8 @@ Each entry: what was decided, why, and how expensive it is to change later.
 ## 011: World size and building rules *(confirmed by Sam / chosen to fit)*
 - World is 2,048 × 2,048 tiles (64 × 64 chunks), about a 7-minute walk at 5 tiles/s.
 - No building in Protocol sectors. Everywhere else is allowed, and **power is territory**: structures only work when linked to a node you power. Being seen building raises heat, scaled by the district.
+
+## 012: Concentric layout; spawn in a Null corner; the core is gated by systems *(confirmed by Sam)*
+- The Protocol core is at the center, the districts ring it, and the Null is the outer edge. Spawn is a Null corner (the farthest point from the core).
+- Early access to the core is blocked by distance, the Firewall ring (needs a crafted breach), heat, and layered sectors. No story locks.
+- The "MVP" label is retired. Everything built from here is the real game, at production quality.

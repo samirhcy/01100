@@ -23,6 +23,30 @@ npm test           # unit tests
 npm run build      # typecheck + production build into game/dist
 ```
 
+Add `?new` to the URL to start a fresh world instead of loading your save.
+
+### Controls
+| Key | Action |
+|---|---|
+| WASD / arrows | Move |
+| E | Reboot a dormant node (your first power source) |
+| 1 / 2 / 3 | Build mode: generator / relay / lamp (press again or right-click to cancel) |
+| Left click | Place (build mode) · select a node · click a second node to link or unlink |
+| X | Decompile your structure under the cursor (50% refund) |
+| Mouse wheel | Zoom |
+| Ctrl+S | Save (it also autosaves every 30 s and after each build) |
+| H | Hide/show the help bar |
+
+### Code map (`game/src`)
+| Folder | Responsibility |
+|---|---|
+| `config/balance.ts` | Every tunable number. Gameplay code reads from here. |
+| `core/` | Fixed-timestep loop, seeded RNG and hashing, input |
+| `sim/` | The game itself as plain data: world and chunks, generation, network/power, commands, player, step, save format. No rendering or DOM. |
+| `render/` | Three.js top-down renderer: chunk meshes, network, lighting. Read-only. |
+| `ui/` | DOM HUD |
+| `platform/` | Browser specifics: IndexedDB saves, Web Audio |
+
 ## Running the legacy build (for reference)
 
 It uses ES modules, so it has to be served over HTTP; opening the file directly won't work:

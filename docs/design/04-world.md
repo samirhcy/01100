@@ -85,7 +85,7 @@ A save stores:
   Being seen building is how the Protocol notices you, which ties building to the wanted system.
 - **Protocol sectors are still playable.** You can enter, hack nodes, and steal from them, but not build there. They're heist spaces, not real estate.
 
-## District map *(proposal)*
+## District map *(agreed: Protocol at the center, far from spawn, hard to reach early)*
 The Protocol core sits in the center, the districts ring it, and the Null is the outer edge. Moving inward means more danger and more reward, so the map itself is the difficulty curve.
 
 ```
@@ -115,4 +115,10 @@ The Protocol core sits in the center, the districts ring it, and the Null is the
 | **Surveillance district** | Yes (heat ×3) | High | Protocol grid (taxed, watched) | Hacking targets, intel | Patrols, informant NPCs |
 | **Protocol sectors (layers 1–3)** | **No** | Very high | Protocol core | Heists, best parts, endgame | Security systems, enforcers |
 
-**Start:** on the Null's inner edge, close to the Creative district and the Ruins. This is the "wake in the dark, connect your first node" opening.
+**Start:** in a **corner of the Null**, the farthest point from the center (about 1,300 tiles, over 4 minutes on foot), with the Creative district and the Ruins as the nearest neighbors.
+
+**Why the core is hard to reach early.** These are system gates, not story locks:
+1. **Distance.** The spawn corner is the farthest point from the core.
+2. **The Firewall ring.** An indestructible perimeter seals the Protocol sectors. Its gates only open to a **breach** capability, which the player assembles from parts found in the Ruins and the districts. It's a crafting goal, not a key handed over by a story beat.
+3. **Heat on approach.** The districts nearest the core watch the hardest, so arriving underprepared draws enforcers.
+4. **Layered sectors.** Each Protocol layer needs a stronger breach than the last.
