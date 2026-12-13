@@ -58,8 +58,10 @@ export class Game {
       await writeSave(SLOT, serialize(this.world));
       if (reason === "manual") this.hud.alert({ text: "SIGNAL SAVED", kind: "good" });
     } catch (e) {
-      console.error(e);
-      this.hud.alert({ text: "SAVE FAILED", kind: "bad" });
+      // Storage can be unavailable (private mode, sandboxed frames). Only tell
+      // the player when they asked to save; never spam on autosave.
+      console.warn("Save failed", e);
+      if (reason === "manual") this.hud.alert({ text: "SAVE UNAVAILABLE IN THIS BROWSER", kind: "bad" });
     }
   }
 

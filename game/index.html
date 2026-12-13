@@ -4,13 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>0110</title>
+    <meta name="claude:search" content="0110 is a top-down survival and building game in a dark, glowing digital city. You reboot dormant nodes, build and wire generators, relays and lamps into a power network, and defend the links from packet-eater malware with a purge pulse. Neon-on-black look, similar to a cyberpunk base-building game." />
     <style>
       html, body { margin: 0; height: 100%; background: #050505; overflow: hidden; }
       canvas { display: block; width: 100vw; height: 100vh; }
+      #start { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center;
+        justify-content: center; gap: 18px; background: #000; color: #dfe; cursor: pointer;
+        font-family: "Inconsolata", "Consolas", "Menlo", monospace; text-align: center; padding: 24px; }
+      #start h1 { margin: 0; font-size: 52px; letter-spacing: 14px; color: #fff; text-shadow: 0 0 24px #00f3ff; }
+      #start p { margin: 0; color: #7a8a8c; font-size: 14px; line-height: 1.7; max-width: 560px; }
+      #start b { color: #fff; }
+      #start .go { color: #00f3ff; font-size: 16px; letter-spacing: 4px; }
     </style>
   </head>
   <body>
-    <canvas id="game"></canvas>
+    <canvas id="game" tabindex="0"></canvas>
+    <div id="start">
+      <h1>0110</h1>
+      <p>You wake in the dark. Find the dormant node, reboot it, and build a network.<br />
+        <b>WASD</b> move · <b>E</b> reboot · <b>1-3</b> build · <b>Click</b> place, select, link ·
+        <b>Space</b> purge malware · <b>Wheel</b> zoom</p>
+      <div class="go">CLICK TO ENTER</div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
