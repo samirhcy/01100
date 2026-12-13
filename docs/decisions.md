@@ -41,3 +41,7 @@ Each entry: what was decided, why, and how expensive it is to change later.
 - Single-player now, with the command architecture (006) so multiplayer stays possible.
 - Story is archived as a world bible (009 confirmed).
 - Identity: *the world is a computer you can open up and rewire.*
+
+## 011: World size and building rules *(confirmed by Sam / chosen to fit)*
+- World is 2,048 × 2,048 tiles (64 × 64 chunks), about a 7-minute walk at 5 tiles/s.
+- No building in Protocol sectors. Everywhere else is allowed, and **power is territory**: structures only work when linked to a node you power. Being seen building raises heat, scaled by the district.

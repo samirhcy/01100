@@ -1,4 +1,4 @@
-# Layer 2: The World *(draft, round 1: representation and persistence)*
+# Layer 2: The World *(round 1 agreed; round 2 in progress)*
 
 This round settles **how the world exists as data**. Zone content, enemies, and economy numbers come in later rounds.
 
@@ -67,3 +67,52 @@ A save stores:
 
 > **Teaching moment: deterministic generation.** If chunk (5, 9) is generated from a random number generator seeded with `hash(worldSeed, 5, 9)`, it always comes out identical, no matter what order chunks load in.
 > That's what lets a 2 KB save file describe a whole world: we only write down what the player changed.
+
+---
+
+# Round 2: Size, building rules, and the district map
+
+## Size *(agreed: about a 7-minute walk edge to edge)*
+- Walking speed is **5 tiles/second** (tunable in `balance.ts`).
+- 7 minutes × 60 × 5 ≈ 2,100 tiles, so the world is **2,048 × 2,048 tiles = 64 × 64 chunks**.
+- Fast travel between owned hubs makes the long trips optional.
+
+## Building rules *(agreed: never in Protocol sectors; everything else chosen to fit the game)*
+- **Build anywhere except Protocol sectors.** Protocol ground rejects placement, and the UI says why (UI rule 4).
+- **No claiming step. Power is your territory.** A structure only *works* when it's linked to a powered node you control.
+  You can place a wall in the middle of nowhere, but a turret with no power is a sculpture. Territory emerges from your network instead of from a claim menu.
+- **Building raises heat based on who's watching.** Building in the Null costs no heat. The creative district costs a little. The surveillance district costs a lot.
+  Being seen building is how the Protocol notices you, which ties building to the wanted system.
+- **Protocol sectors are still playable.** You can enter, hack nodes, and steal from them, but not build there. They're heist spaces, not real estate.
+
+## District map *(proposal)*
+The Protocol core sits in the center, the districts ring it, and the Null is the outer edge. Moving inward means more danger and more reward, so the map itself is the difficulty curve.
+
+```
+                 ░░░░░░░░░░░░░░ THE NULL (outer ring, off-grid) ░░░░░░░░░░░░░░
+             ░░                                                              ░░
+           ░░     RUINS            SURVEILLANCE DISTRICT                       ░░
+          ░░    (salvage,          (heat x3, patrols,          EXCHANGE          ░░
+          ░░     lore)              reporting NPCs)            DISTRICT          ░░
+          ░░                ┌───────────────────────┐          (trade, green)    ░░
+          ░░                │   PROTOCOL SECTORS    │                            ░░
+          ░░                │  ┌─────────────────┐  │                            ░░
+          ░░   CREATIVE     │  │  CORE (layer 3) │  │                            ░░
+          ░░   DISTRICT     │  └─────────────────┘  │                            ░░
+          ░░  (social,      │  layers 1-2: heists   │                            ░░
+          ░░   building)    └───────────────────────┘                            ░░
+           ░░    ★ START (Null edge, near Creative + Ruins)                     ░░
+             ░░                                                              ░░
+                 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+```
+
+| Zone | Build | Heat when seen | Power | Main activity | Danger |
+|---|---|---|---|---|---|
+| **The Null** | Yes | None | None (off-grid only) | Survive, scavenge, first base | Entropy, bugs, darkness |
+| **Ruins** | Yes | Low | Broken old grid (repairable) | Salvage parts, find lore | Collapsing structures, bugs |
+| **Creative district** | Yes | Low | Protocol grid (taxed) | Social NPCs, trading, building | Low |
+| **Exchange district** | Yes | Medium | Protocol grid (taxed) | Vendors, markets, contracts | Theft, rivals |
+| **Surveillance district** | Yes (heat ×3) | High | Protocol grid (taxed, watched) | Hacking targets, intel | Patrols, informant NPCs |
+| **Protocol sectors (layers 1–3)** | **No** | Very high | Protocol core | Heists, best parts, endgame | Security systems, enforcers |
+
+**Start:** on the Null's inner edge, close to the Creative district and the Ruins. This is the "wake in the dark, connect your first node" opening.
