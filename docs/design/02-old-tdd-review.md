@@ -103,3 +103,21 @@ For a sandbox, story should come from three places:
 3. **What emerges from play**: your base, your rivals, your heat.
 
 A handwritten plot can come later as optional missions (which is what the GDD already says).
+
+---
+
+## Addendum: the earlier web-build plan (project notes)
+An earlier attempt planned a web build from the TDD: Vite 5 + TypeScript, Canvas2D for both the world and the ONI, TS singletons mirroring Godot autoloads, a custom EventBus mirroring signals, Howler.js, an Express + JSON-DB server, localStorage, and Vitest. No React, no Phaser.
+
+| Item | Verdict | Why |
+|---|---|---|
+| Vite + TS + Vitest | **Keep**, already set up in `game/` | Same choice, still right. |
+| Balance values in one file | **Keep** | Same rule as the TDD's GameBalanceConfig. |
+| All mutations through owner methods | **Keep** | It's the audit and invariant rule from the foundation. |
+| Howler.js for audio | **Keep** (when audio lands) | Handles browser autoplay rules, sprites, and pooling, which fixes the legacy `new Audio()`-per-sound approach. |
+| No React / no Phaser | **Keep** | The game needs a custom loop. DOM UI can stay plain or lightweight. |
+| Canvas2D renderer | **Revisit**, see decision 005 | Simple, but no real lighting or bloom, and "sometimes 3D" would need a second renderer. Three.js with an orthographic camera covers both. |
+| Singletons mirroring Godot autoloads | **Change** | Global singletons make tests, save/load, and future multiplayer harder (one hidden global state). Use one plain-data `World` state that systems receive and update. That serializes in one call and runs headless on a server. |
+| "All systems communicate via EventBus only" | **Change** | Events everywhere make control flow untraceable. Use direct calls for queries and commands, and events only for *notifications* (UI, audio, achievements, the action logger). |
+| Express + JSON DB server | **Defer** | Single-player doesn't need it. Real multiplayer needs a WebSocket authoritative server, not a REST + JSON file. Decide after the multiplayer call. |
+| Phase order (economy → reputation → NPCs → ONI → UI → content) | **Reorder** | Builds the pressure systems before anything is fun. Proposed order: **move + light + collect → build & power network → enemies/combat → hacking → base upkeep/grid → NPCs & districts → missions/lore**. |
