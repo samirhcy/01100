@@ -36,3 +36,8 @@ Each entry: what was decided, why, and how expensive it is to change later.
 
 ## 009: Story is archived as a world bible; the game ships systems-first *(proposed, see design/03-gdd-v0.1-review.md)*
 - **Why:** Sam wants a playable, systems-driven identity. Story surfaces through discovery (Subnautica model), not scripted beats.
+
+## 010: Single-player first; identity locked *(confirmed by Sam)*
+- Single-player now, with the command architecture (006) so multiplayer stays possible.
+- Story is archived as a world bible (009 confirmed).
+- Identity: *the world is a computer you can open up and rewire.*

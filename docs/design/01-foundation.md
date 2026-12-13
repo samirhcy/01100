@@ -1,4 +1,12 @@
-# Layer 1: Foundation *(draft, under discussion)*
+# Layer 1: Foundation *(agreed)*
+
+**Identity:** *the world is a computer you can open up and rewire.*
+Confirmed: single-player first, story archived as a world bible, systems-first.
+Amendments from the old-doc reviews (see 02, 03):
+- **One graph.** The ONI is a view of the in-world network, not a separate canvas.
+- **Grid vs. off-grid.** The Protocol grid gives cheap power but taxes and watches you; going off-grid is free but scarce.
+- **Visual-first hacking**, with the terminal as a shortcut.
+- **Tense, slow-burn pressure** from upkeep, not timers.
 
 ## Core fantasy
 Real tech concepts, unwrapped into a loop anyone can play. The **world's premise** is technical: networks, nodes, firewalls, scripts.
